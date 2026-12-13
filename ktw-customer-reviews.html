@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1223">
+<title>Customer Reviews — KUNALTECHWORK</title>
+<style>
+:root{--blue:#087cf0;--cyan:#20c7ff;--bg:#080d18;--panel:#101b2e;--muted:#aebed3;--line:#263a56;--white:#f5f9ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.65;background:radial-gradient(circle at 12% 12%,#123e6b 0,transparent 30%),radial-gradient(circle at 90% 75%,#092d50 0,transparent 28%),var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(820px,92%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(8,13,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid #263a56}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0}
+.brand{font-size:1.02rem;font-weight:900;letter-spacing:1.2px;color:var(--cyan)}
+.back{font-size:.9rem;font-weight:700;color:#d9eaff;transition:color .2s}.back:hover{color:var(--cyan)}
+.main{padding:62px 0 76px}
+.intro{text-align:center;margin:0 auto 30px;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #1c659e;border-radius:999px;background:#0b2742;color:#69d5ff;font-size:.72rem;font-weight:800;letter-spacing:1.8px}
+.intro h1{font-size:clamp(2.1rem,7vw,3.35rem);line-height:1.12;letter-spacing:-1.2px;margin:17px 0 12px}
+.intro h1 span{color:var(--cyan)}
+.intro p{color:var(--muted);font-size:1rem;margin:0}
+.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(19,34,56,.97),rgba(10,19,34,.98));border:1px solid #2b4565;border-radius:24px;padding:clamp(22px,5vw,40px);box-shadow:0 24px 70px #0007}
+.panel:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent)}
+.field{margin-bottom:23px}
+label{display:block;font-size:.93rem;font-weight:750;margin-bottom:9px;color:#eaf4ff}
+input,textarea{width:100%;padding:15px 16px;border-radius:13px;border:1px solid #344d6d;background:#091426;color:#fff;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+input::placeholder,textarea::placeholder{color:#71839b}
+input:focus,textarea:focus{border-color:var(--cyan);background:#0b1a2e;box-shadow:0 0 0 4px #20c7ff1a}
+textarea{min-height:145px;resize:vertical}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:9px;width:max-content;padding:10px 14px;border:1px solid #344d6d;border-radius:14px;background:#091426}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:2.15rem;line-height:1;color:#53647b;cursor:pointer;margin:0;transition:transform .15s,color .15s}
+.stars label:hover{transform:scale(1.12)}
+.stars label:hover,.stars label:hover~label,.stars input:checked~label{color:#ffc247}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:14px;padding:16px 20px;background:linear-gradient(110deg,#168cf4,#0759c7);color:#fff;font-weight:850;font-size:1rem;cursor:pointer;box-shadow:0 10px 25px #087cf044;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px #087cf066}
+.hint{font-size:.83rem;color:#9fb1c9;text-align:center;margin:15px 0 0}
+.success{display:none;margin:15px 0 0;padding:12px 14px;border-radius:12px;background:#103528;color:#a8f0c4;text-align:center;font-size:.9rem}
+.footer{text-align:center;color:#8fa2bc;font-size:.86rem;padding:24px 12px;border-top:1px solid #263a56}
+@media(max-width:520px){.main{padding:42px 0 55px}.nav{padding:15px 0}.brand{font-size:.9rem}.back{font-size:.82rem}.panel{border-radius:19px}.stars{gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">⚡ KUNALTECHWORK</a><a class="back" href="index.html">← Back to Home</a></div></header>
+<main class="wrap main">
+<div class="intro"><div class="eyebrow">✦ YOUR FEEDBACK MATTERS</div><h1>Share Your <span>Review</span></h1><p>Tell us about your KUNALTECHWORK project experience.</p></div>
+<form class="panel" id="reviewForm">
+<div class="field"><label for="name">Your Name</label><input id="name" name="name" type="text" placeholder="Enter your name" required maxlength="60"></div>
+<div class="field"><label>Your Rating</label><div class="stars" aria-label="Choose a star rating"><input id="star5" type="radio" name="rating" value="5" required><label for="star5" title="5 stars">★</label><input id="star4" type="radio" name="rating" value="4"><label for="star4" title="4 stars">★</label><input id="star3" type="radio" name="rating" value="3"><label for="star3" title="3 stars">★</label><input id="star2" type="radio" name="rating" value="2"><label for="star2" title="2 stars">★</label><input id="star1" type="radio" name="rating" value="1"><label for="star1" title="1 star">★</label></div></div>
+<div class="field"><label for="project">Project / Service</label><input id="project" name="project" type="text" placeholder="Which project did you get?" maxlength="100"></div>
+<div class="field"><label for="message">Your Review</label><textarea id="message" name="message" placeholder="Write your feedback here..." required maxlength="1000"></textarea></div>
+<button class="btn" type="submit">📲 &nbsp; Send Review on WhatsApp</button>
+<p class="hint">Your review will be sent to KUNALTECHWORK on WhatsApp. It will not be published automatically.</p>
+<p class="success" id="successMsg" role="status">WhatsApp is opening with your review. Please press Send there.</p>
+</form>
+</main>
+<footer class="footer">⚡ KUNALTECHWORK · Small Board. Big Idea. 💡</footer>
+<script>
+document.getElementById('reviewForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('name').value.trim();
+ const rating=document.querySelector('input[name="rating"]:checked');
+ const project=document.getElementById('project').value.trim();
+ const message=document.getElementById('message').value.trim();
+ if(!rating){alert('Please select a star rating.');return;}
+ const text=`⭐ KUNALTECHWORK REVIEW
+Name: ${name}
+Rating: ${rating.value}/5
+Project / Service: ${project||'Not specified'}
+Review: ${message}`;
+ document.getElementById('successMsg').style.display='block';
+ window.open('https://wa.me/918689862602?text='+encodeURIComponent(text),'_blank','noopener');
+});
+</script>
+</body>
+</html>
